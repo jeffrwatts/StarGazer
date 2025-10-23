@@ -9,19 +9,40 @@ class EquipmentRepository @Inject constructor(
 ) {
     // Hard code my equipment for now.
     private val predefinedTelescopes = listOf(
-        Telescope(displayName = "Celestron C8", focalLength = 2032.0, aperture = 203.2)
+        Telescope(displayName = "Celestron C8", focalLength = 2032.0, aperture = 203.2),
+        Telescope(displayName = "RedCat 61", focalLength = 360.0, aperture = 61.0)
     )
 
     private val predefinedCameras = listOf(
-        Camera(displayName = "ZWO ASI294MC Pro", sensorWidth = 19.1, sensorHeight = 13.0, pixelSize = 4.63, resolutionWidth = 4144, resolutionHeight = 2822),
-        Camera(displayName = "Sony A7 III", sensorWidth = 35.6, sensorHeight = 23.8, pixelSize = 5.94, resolutionWidth = 6000, resolutionHeight = 4000),
-        Camera(displayName = "ZWO ASI678MC", sensorWidth = 7.7, sensorHeight = 4.3, pixelSize = 2.0, resolutionWidth = 3840, resolutionHeight = 2160)
+        Camera(
+            displayName = "ZWO ASI294MC Pro",
+            sensorWidth = 19.1,
+            sensorHeight = 13.0,
+            pixelSize = 4.63,
+            resolutionWidth = 4144,
+            resolutionHeight = 2822
+        ),
+        Camera(
+            displayName = "ZWO ASI585MC Pro",
+            sensorWidth = 11.2,
+            sensorHeight = 6.3,
+            pixelSize = 2.9,
+            resolutionWidth = 3840,
+            resolutionHeight = 2160
+        ),
+        Camera(
+            displayName = "ZWO ASI2600MC Duo",
+            sensorWidth = 23.5,
+            sensorHeight = 15.7,
+            pixelSize = 3.76,
+            resolutionWidth = 6248,
+            resolutionHeight = 4176
+        )
     )
 
     private val predefinedOpticalElements = listOf(
         OpticalElement(displayName = "None", factor = 1.0),
-        OpticalElement(displayName = "0.63x Reducer", factor = 0.63),
-        OpticalElement(displayName = "2.0x Barlow", factor = 2.0)
+        OpticalElement(displayName = "0.63x Reducer", factor = 0.63)
     )
 
     // Modified get methods

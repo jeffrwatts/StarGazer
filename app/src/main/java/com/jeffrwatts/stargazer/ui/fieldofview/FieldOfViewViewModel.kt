@@ -66,7 +66,10 @@ class FieldOfViewViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val telescopes = equipmentRepository.getAllTelescopes()
-                _selectedTelescope.value = telescopes.first()
+
+                val selectedTelescope = telescopes.firstOrNull { it.displayName == "Celestron C8" }
+                    ?: telescopes.firstOrNull()  // Fallback in case the name isn't found
+                _selectedTelescope.value = selectedTelescope
                 _telescopes.value = telescopes
 
                 val cameras = equipmentRepository.getAllCameras()

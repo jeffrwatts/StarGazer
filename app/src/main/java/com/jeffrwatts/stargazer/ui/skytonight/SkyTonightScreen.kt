@@ -1,6 +1,7 @@
 package com.jeffrwatts.stargazer.ui.skytonight
 
 import android.Manifest
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -237,7 +238,7 @@ fun CelestialObjItem(
             modifier = Modifier.size(72.dp),
             placeholder = defaultImagePainter,  // Use as a placeholder as well
             onError = {
-                // Handle errors if necessary, for instance logging
+                Log.e("Coil", "Error loading image ${imageFile?.absolutePath}", it.result.throwable)
             }
         )
 

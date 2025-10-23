@@ -71,7 +71,7 @@ class UpdateImageWorker @AssistedInject constructor(
                     val imageUrl = image.url
 
                     // Save the original image directly without re-encoding
-                    val originalFile = File(applicationContext.cacheDir, "${image.objectId}.webp")
+                    val originalFile = File(applicationContext.filesDir, "${image.objectId}.webp")
                     URL(imageUrl).openStream().use { inputStream ->
                         originalFile.outputStream().use { outputStream ->
                             inputStream.copyTo(outputStream)
@@ -82,7 +82,7 @@ class UpdateImageWorker @AssistedInject constructor(
                     val originalBitmap = BitmapFactory.decodeFile(originalFile.absolutePath)
                     val thumbBitmap = createThumbnail(originalBitmap, image.thumbX, image.thumbY, image.thumbDim)
 
-                    val thumbFile = File(applicationContext.cacheDir, "${image.objectId}_thumb.webp")
+                    val thumbFile = File(applicationContext.filesDir, "${image.objectId}_thumb.webp")
                     thumbFile.outputStream().use { fos ->
                         thumbBitmap.compress(Bitmap.CompressFormat.WEBP_LOSSLESS, 100, fos)
                     }
